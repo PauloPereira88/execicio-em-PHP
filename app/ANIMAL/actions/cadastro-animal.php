@@ -1,6 +1,6 @@
 <?php
 
-require 'animal.php';
+require '../controller/Animal.php';
 
 header('Content-Type: application/json');
 

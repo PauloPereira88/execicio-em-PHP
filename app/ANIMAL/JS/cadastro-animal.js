@@ -4,15 +4,17 @@ document.getElementById("FormCadastro").addEventListener('submit', async functio
     const formData = new FormData(this);
 
     try {
-        const response = await fetch('cadastraranimal.php', {
+        const response = await fetch('../actions/cadastro-animal.php', {
             method: 'POST',
             body: formData
         });
 
         const resultado = await response.json();
         alert(resultado.message);
+        window.location.href = './listagem-animal.php';
+
     } catch (error) {
-        alert ("Erro na Requisicao");
-        console.log(error);
+        console.error("Erro na Requisição:", error);
+        alert("ERRO na Requisição. Verifique a Conexão com o Servidor.");
     }
-})
+});
